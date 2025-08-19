@@ -236,7 +236,6 @@ void loop() {
     lastCsv = millis();
     appendCsv(vals);
     appendPretty(vals);
-
   }
 loopSdMirror();    // в loop(), някъде в края
 
