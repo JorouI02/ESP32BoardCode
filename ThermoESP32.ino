@@ -21,8 +21,8 @@ const long gmtOffset_sec = 3 * 3600;   // GMT+3
 const int daylightOffset_sec = 0;
 
 // ---- Wi-Fi ----
-const char* ssid = "Metodievi";
-const char* pass = "ilia940311";
+const char* ssid = "Joro";
+const char* pass = "02450688";
 
 // ---- HiveMQ Cloud ----
 const char* mqtt_host  = "8dfb5d8ea05e42479e6203aca4957355.s1.eu.hivemq.cloud";
@@ -49,7 +49,7 @@ PubSubClient mqtt(net);
 unsigned long lastMqtt = 0;
 unsigned long lastCsv  = 0;
 const unsigned long mqttEveryMs = 1000;
-const unsigned long csvEveryMs  = 30000;
+const unsigned long csvEveryMs  = 29900;
 uint32_t seq = 0;
 
 void lcdPrintLine(uint8_t row, const String &text) {
@@ -123,9 +123,8 @@ void appendPretty(float v[6]) {
     if (isnan(v[idx])) {
       snprintf(out, n, "T%d:   --   ", idx+1);
     } else {
-      bool changed = isnan(lastVals[idx]) || fabsf(v[idx]-lastVals[idx]) >= CHANGE_EPS;
-      // Пример: "T1:  23.50  " или "T1:  23.50* "
-      snprintf(out, n, "T%d:%7.2f%s  ", idx+1, v[idx], changed ? "*" : " ");
+     snprintf(out, n, "T%d:%7.2f   ", idx+1, v[idx]);
+
     }
   };
 
